@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: tarifas
+      POSTGRES_USER: tarifas
+      POSTGRES_PASSWORD: tarifas
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tarifas -d tarifas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      tarifaagua:
+        aliases:
+          - postgres
+
+  api:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tarifas
+      SPRING_DATASOURCE_USERNAME: tarifas
+      SPRING_DATASOURCE_PASSWORD: tarifas
+      TARIFAAGUA_LIMITE_REQUISICOES_CAPACIDADE: 60
+      TARIFAAGUA_LIMITE_REQUISICOES_TOKENS_REPOSICAO: 60
+      TARIFAAGUA_LIMITE_REQUISICOES_DURACAO_REPOSICAO: PT1M
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - tarifaagua
+
+networks:
+  tarifaagua:
+    name: tarifaagua

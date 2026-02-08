@@ -1,0 +1,46 @@
+# Build outputs
+target/
+out/
+build/
+dependency-reduced-pom.xml
+
+# JVM
+*.class
+hs_err_pid*
+replay_pid*
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage/
+jacoco.exec
+
+# IDE / Editor
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+.testcontainers.properties
+src/main/resources/application-*.local.yml
+
+# Local docker data folders
+postgres-data/

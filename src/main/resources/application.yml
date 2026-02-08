@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: tarifa-agua-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/tarifas}
+    username: ${SPRING_DATASOURCE_USERNAME:tarifas}
+    password: ${SPRING_DATASOURCE_PASSWORD:tarifas}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+tarifaagua:
+  limite-requisicoes:
+    capacidade: ${TARIFAAGUA_LIMITE_REQUISICOES_CAPACIDADE:60}
+    tokensReposicao: ${TARIFAAGUA_LIMITE_REQUISICOES_TOKENS_REPOSICAO:60}
+    duracaoReposicao: ${TARIFAAGUA_LIMITE_REQUISICOES_DURACAO_REPOSICAO:PT1M}
